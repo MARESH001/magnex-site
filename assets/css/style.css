@@ -1404,3 +1404,13 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.02em; }
 .certs__iso { background: linear-gradient(145deg, #2d78bd 0%, #1e5f9e 50%, #123f6b 100%); }
 .h-section em, .h-display em { background: linear-gradient(100deg, var(--gold-lite), var(--gold-deep)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding-right: .08em; }
 .voyage .voyage__sea--deep use { fill: url(#vdeep); }
+
+/* slimmer navigation bar (desktop) */
+@media (min-width: 941px) {
+  :root { --nav-h: 62px; }
+  .nav.is-stuck { height: 54px; }
+  .nav .brand__mark { width: 50px; }
+  .nav .brand__name { font-size: 19px; }
+  .nav .nav__cta { padding: 10px 22px; }
+  .nav .theme-btn { width: 34px; height: 34px; }
+}
