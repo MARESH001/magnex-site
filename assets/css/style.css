@@ -1541,3 +1541,7 @@ body { padding-top: calc(var(--foam-h) * .5); }
 .nav.is-stuck::after { height: clamp(22px, 2.6vw, 34px); background-size: var(--foam-w) 235%; animation: foam-flow 130s linear infinite; scale: 1 1; box-shadow: 0 8px 20px rgba(7,42,61,.2); }
 @media (prefers-reduced-motion: reduce) { .nav::before, .nav::after, .nav.is-stuck::after { animation: none; } }
 body { padding-top: calc(var(--foam-h) * .7); }
+
+/* header: a single foam sheet only */
+.nav::before { content: none; }
+body { padding-top: calc(var(--foam-h) * .5); }
