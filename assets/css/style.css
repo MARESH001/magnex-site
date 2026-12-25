@@ -40,25 +40,25 @@
 
 /* ---------- light theme (business-card palette: white, navy, sky blue) ---------- */
 :root[data-theme="light"] {
-  --bg:        #f7f1ec;
+  --bg:        #f5e9c4;
   --bg-2:      #f3f6f9;
   --bg-3:      #e8eef3;
-  --panel:     #fbf7f3;
+  --panel:     #fbf3da;
   --line:      rgba(7, 42, 61, .14);
   --line-soft: rgba(7, 42, 61, .08);
-  --gold:      #1a8fd4;
-  --gold-lite: #2ea7db;
-  --gold-deep: #0f6fa8;
+  --gold:      #1e5f9e;
+  --gold-lite: #2d78bd;
+  --gold-deep: #164a7c;
   --text:      #072a3d;
   --text-2:    #27404f;
   --muted:     #4f6475;
-  --ink:       247,241,236;
-  --map-land:  #ddd3c9;
-  --map-hover: #cdc1b5;
+  --ink:       245,233,196;
+  --map-land:  #dccb9c;
+  --map-hover: #cdbb88;
   color-scheme: light;
 }
-:root[data-theme="light"] ::-webkit-scrollbar-track { background: #efe7df; }
-:root[data-theme="light"] ::-webkit-scrollbar-thumb { background: #cbbfb3; border-color: #efe7df; }
+:root[data-theme="light"] ::-webkit-scrollbar-track { background: #ebddb3; }
+:root[data-theme="light"] ::-webkit-scrollbar-thumb { background: #c9b788; border-color: #ebddb3; }
 :root[data-theme="light"] .btn--ghost { border-color: rgba(7,42,61,.6); }
 :root[data-theme="light"] .pcard__media img, :root[data-theme="light"] .tfcard__media img, :root[data-theme="light"] .catcard__sw img,
 :root[data-theme="light"] .lgal__media img { filter: none; }
@@ -74,7 +74,7 @@
 .vhero__side, .vhero__mid { color: #fff; }
 
 /* ---------- light theme: give surfaces weight (card motif: dotted grid, white cards, navy band) ---------- */
-:root[data-theme="light"] { --line: rgba(7, 42, 61, .34); --line-soft: rgba(7, 42, 61, .2); --bg-2: #f0e8e0; --bg-3: #e7dcd2; }
+:root[data-theme="light"] { --line: rgba(7, 42, 61, .34); --line-soft: rgba(7, 42, 61, .2); --bg-2: #eedfb4; --bg-3: #e6d5a6; }
 :root[data-theme="light"] .section--alt, :root[data-theme="light"] .phead, :root[data-theme="light"] .strip {
   background-color: var(--bg-2);
   background-image: radial-gradient(rgba(7,42,61,.09) 1px, transparent 1.2px);
@@ -112,7 +112,7 @@
 :root[data-theme="light"] .wmap__svg { background: var(--panel); border: 1px solid var(--line-soft); border-radius: 14px; padding: 24px; box-shadow: 0 10px 30px rgba(7,42,61,.07); }
 :root[data-theme="light"] .wmap__svg path, :root[data-theme="light"] .wmap__svg polygon { stroke: var(--panel); }
 /* contact */
-:root[data-theme="light"] .field input, :root[data-theme="light"] .field select, :root[data-theme="light"] .field textarea { background: #f7f1ec; }
+:root[data-theme="light"] .field input, :root[data-theme="light"] .field select, :root[data-theme="light"] .field textarea { background: #f5e9c4; }
 /* navy footer band, like the card */
 :root[data-theme="light"] .foot { background: #072a3d; border-top: 4px solid var(--gold-lite); color: #d7e3ec; }
 :root[data-theme="light"] .foot .brand__name { color: #fff; }
@@ -182,7 +182,7 @@
 .theme-sw i { display: block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); }
 .theme-sw .sw-gold i { background: linear-gradient(135deg, #c9a86a 50%, #0a0a0b 50%); }
 .theme-sw .sw-dark i { background: linear-gradient(135deg, #2ea7db 50%, #060d14 50%); }
-.theme-sw .sw-light i { background: linear-gradient(135deg, #1a8fd4 50%, #f7f1ec 50%); border-color: rgba(0,0,0,.2); }
+.theme-sw .sw-light i { background: linear-gradient(135deg, #1e5f9e 50%, #f5e9c4 50%); border-color: rgba(0,0,0,.2); }
 @media (max-width: 940px) { .theme-sw { margin-left: auto; } }
 
 /* theme toggle */
@@ -1240,7 +1240,7 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.02em; }
 .team__c { background: #fff; border-radius: 22px; padding: 28px 28px 30px; --rv-delay: calc(var(--i, 0) * 60ms); }
 .team__a { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: #e3f3fb; color: #0b5f86; font-size: 20px; font-weight: 800; }
 .team__c h3 { font-size: 19px; font-weight: 700; color: #0c1f2b; margin: 22px 0 4px; }
-.team__r { font-size: 13px; font-weight: 700; color: #1479ad; margin: 0 0 12px; }
+.team__r { font-size: 13px; font-weight: 700; color: #1e5f9e; margin: 0 0 12px; }
 .team__d { font-size: 14.5px; color: #4a5d6b; line-height: 1.7; margin: 0; }
 
 .certs { display: grid; grid-template-columns: .8fr 1.2fr; gap: 64px; align-items: center; }
@@ -1298,3 +1298,13 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.02em; }
   .vhero__intro { display: none; }
   .vhero__badge, .vhero__line, .vhero__big, .vhero__cta { animation: rise 300ms ease-out both; }
 }
+
+/* vanilla-cream surfaces on the about page cards too */
+.team__c { background: #fbf3da; }
+.certs__c { background: #fbf3da; }
+.certs__c img { mix-blend-mode: multiply; }
+
+/* light theme: tints follow the deeper blue that sits with vanilla cream */
+:root[data-theme="light"] .about__ico, :root[data-theme="light"] .whyx__n { background: rgba(30,95,158,.13); }
+:root[data-theme="light"] .tradefeed__cta { background: linear-gradient(135deg, rgba(30,95,158,.16), rgba(30,95,158,.04) 60%), var(--panel); }
+:root[data-theme="light"] .tab.is-on { background: linear-gradient(180deg, rgba(30,95,158,.14), transparent); }
