@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Import Export Code, India">
+  <defs>
+    <path id="t" d="M 24 100 A 76 76 0 0 1 176 100"/>
+    <path id="b" d="M 14 100 A 86 86 0 0 0 186 100"/>
+    <clipPath id="g"><circle cx="118" cy="84" r="36"/></clipPath>
+  </defs>
+  <circle cx="100" cy="100" r="96" fill="#fff" stroke="#123f6b" stroke-width="4"/>
+  <circle cx="100" cy="100" r="66" fill="none" stroke="#123f6b" stroke-width="2.5"/>
+  <g fill="#123f6b" font-family="'Nirmala UI', 'Noto Sans Devanagari', Mangal, Arial, sans-serif" font-weight="700" text-anchor="middle">
+    <text font-size="15.5"><textPath href="#t" startOffset="50%">भारतीय इम्पोर्ट एक्सपोर्ट कोड</textPath></text>
+    <text font-size="13.5" letter-spacing="1.4" font-family="Arial, Helvetica, sans-serif"><textPath href="#b" startOffset="50%">IMPORT EXPORT CODE INDIA</textPath></text>
+  </g>
+  <!-- globe -->
+  <g clip-path="url(#g)" fill="none" stroke="#123f6b" stroke-width="2.6">
+    <ellipse cx="118" cy="84" rx="13" ry="36"/>
+    <ellipse cx="118" cy="84" rx="27" ry="36"/>
+    <path d="M118 48 V120 M82 66 H154 M82 102 H154"/>
+  </g>
+  <circle cx="118" cy="84" r="36" fill="none" stroke="#123f6b" stroke-width="3"/>
+  <!-- containers -->
+  <g fill="#123f6b" stroke="#fff" stroke-width="2">
+    <rect x="56" y="84" width="19" height="17"/><rect x="77" y="84" width="19" height="17"/><rect x="98" y="84" width="19" height="17"/>
+    <rect x="56" y="103" width="19" height="17"/><rect x="77" y="103" width="19" height="17"/><rect x="98" y="103" width="19" height="17"/>
+  </g>
+  <!-- ship hull and water -->
+  <path d="M46 122 H154 L141 147 H60 Z" fill="#123f6b" stroke="#fff" stroke-width="2"/>
+  <path d="M58 153 q7 -6 14 0 t14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#123f6b" stroke-width="3" stroke-linecap="round"/>
+</svg>
