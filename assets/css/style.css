@@ -1545,3 +1545,8 @@ body { padding-top: calc(var(--foam-h) * .7); }
 /* header: a single foam sheet only */
 .nav::before { content: none; }
 body { padding-top: calc(var(--foam-h) * .5); }
+
+/* header: slimmer foam so the whole header is close to its old height */
+:root { --foam-h: clamp(38px, 4.4vw, 66px); }
+.nav.is-stuck::after { height: clamp(14px, 1.5vw, 20px); }
+body { padding-top: calc(var(--foam-h) * .4); }
