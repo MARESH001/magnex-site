@@ -112,80 +112,12 @@ function buildNav() {
 
 /* Reusable section divider: illustrated curling ocean waves with foam, spray and bubbles.
    Returns markup; place it as the first child of a position:relative section. */
-function oceanWave() {
-  // A wave's life, as five outlines with identical structure so they can morph into each other:
-  // flat water -> low swell -> steep peak -> curling breaker -> collapsed pile -> flat again.
-  const wrap = (mid) => `M-40 164 L 0 150 ${mid} L 440 164 V 560 H -40 Z`;
-  const S_FLAT  = wrap("C 50 150, 95 148, 130 147 C 155 146, 180 146, 200 146 C 222 146, 242 147, 260 147 C 267 147.5, 274 148, 280 148 C 287 148, 294 148.5, 300 148.5 C 310 149, 320 149, 330 149 C 350 150, 375 150, 400 150");
-  const S_SWELL = wrap("C 50 149, 95 140, 130 132 C 155 126, 180 122, 200 123 C 222 124, 242 127, 260 131 C 267 133, 274 135, 280 137 C 287 139, 294 140, 300 141 C 310 143, 320 144, 330 145 C 350 148, 375 150, 400 150");
-  const S_PEAK  = wrap("C 50 144, 110 124, 160 98 C 190 82, 220 68, 248 70 C 270 72, 286 88, 292 106 C 294 112, 296 118, 298 122 C 300 128, 303 132, 306 136 C 312 142, 322 146, 336 148 C 356 150, 380 150, 400 150");
-  const S_CURL  = wrap("C 50 140, 110 110, 150 70 C 180 38, 225 22, 265 30 C 300 38, 322 62, 318 86 C 315 100, 300 104, 292 96 C 296 80, 286 66, 268 66 C 244 66, 228 90, 236 116 C 244 140, 280 152, 400 150");
-  const S_PILE  = wrap("C 50 144, 120 130, 170 112 C 200 100, 240 96, 275 100 C 300 104, 325 112, 335 122 C 338 127, 336 132, 332 134 C 336 134, 342 136, 346 138 C 352 141, 358 144, 366 146 C 378 149, 390 150, 400 150");
-  const S_OUT   = wrap("C 50 150, 100 148, 150 146 C 190 145, 230 144, 270 144 C 300 144, 320 145, 335 146 C 342 146, 348 147, 354 147 C 360 148, 366 148, 372 148 C 380 149, 386 149, 392 150 C 395 150, 398 150, 400 150");
-  // the foam, through the same stages: nothing -> white cap on the peak -> thick cap over the lip -> whitewater pile -> thin streak
-  const F_NONE = "M196 124 C 198 123.5, 199 123, 200 123 C 201 123, 202 123, 203 123 C 204 123, 205 123.5, 206 124 C 205 124, 204 124, 203 124 C 202 124, 201 124, 200 124 C 199 124, 198 124, 196 124 Z";
-  const F_CAP  = "M200 90 C 212 81, 226 73, 240 70 C 246 68, 253 69, 259 73 C 268 80, 277 92, 284 102 C 275 95, 266 88, 257 84 C 249 80, 240 79, 231 81 C 220 84, 210 88, 200 90 Z";
-  const F_LIP  = "M126 106 C 146 70, 184 34, 225 22 C 256 13, 292 21, 311 44 C 327 62, 331 88, 314 103 C 301 101, 301 85, 297 71 C 281 45, 241 40, 211 56 C 181 71, 160 93, 126 106 Z";
-  const F_PILE = "M196 108 C 222 92, 254 88, 280 94 C 306 99, 330 106, 347 118 C 362 128, 374 138, 386 149 C 361 151, 335 149, 310 141 C 285 133, 262 125, 240 119 C 225 115, 211 111, 196 108 Z";
-  const F_OUT  = "M120 147 C 170 144, 220 143, 270 143 C 310 143, 340 144, 370 146 C 380 147, 390 148, 398 150 C 380 151, 350 151, 320 150 C 270 149, 220 149, 170 149 C 150 149, 135 148, 120 147 Z";
-  const KT = "0;.2;.42;.57;.64;.78;1";
-  const anim = (attr, values, t, kt) => `<animate attributeName="${attr}" dur="${t.dur}s" begin="-${t.at}s" repeatCount="indefinite" values="${values}" keyTimes="${kt || KT}"/>`;
-  // x: where the wave is born, sc: its size, t: {dur, at} cycle length and offset, run: how far it travels while it lives
-  const wave = (x, base, sc, c, t, run) => `<g transform="translate(${x} ${base - 150 * sc}) scale(${sc})"><g>
-    <animateTransform attributeName="transform" type="translate" dur="${t.dur}s" begin="-${t.at}s" repeatCount="indefinite" values="0 0;${run * .62} 0;${run} 0" keyTimes="0;.57;1"/>
-    <path fill="${c.body}" d="${S_FLAT}">${anim("d", [S_FLAT, S_SWELL, S_PEAK, S_CURL, S_CURL, S_PILE, S_OUT].join(";"), t)}</path>
-    <g opacity="0">${anim("opacity", "0;0;0;1;1;0;0", t, "0;.2;.47;.57;.64;.69;1")}
-      <path d="M250 50 C 215 62, 200 92, 205 120 C 208 138, 225 148, 250 152 C 300 156, 350 152, 400 150 C 280 152, 244 140, 236 116 C 228 90, 244 66, 268 66 C 262 56, 256 52, 250 50 Z" fill="${c.tube}"/>
-      <path d="M40 150 C 90 136, 130 112, 165 80 C 190 56, 225 44, 250 50 C 215 62, 200 92, 205 120 C 208 138, 225 148, 250 152 Z" fill="${c.face}"/>
-      <path d="M90 150 C 130 138, 160 116, 185 90 C 172 118, 150 138, 120 150 Z" fill="${c.lite}"/>
-      <path d="M150 150 C 175 140, 188 122, 196 104 C 194 126, 186 142, 172 150 Z" fill="${c.body}"/>
-    </g>
-    <path d="M20 150 C 60 146, 100 138, 132 126 C 110 140, 80 148, 50 152 Z" fill="${c.lite}" opacity="0">${anim("opacity", "0;.5;.8;0;0;0;0", t)}</path>
-    <path fill="#fff" d="${F_NONE}" opacity="0">${anim("d", [F_NONE, F_NONE, F_CAP, F_LIP, F_LIP, F_PILE, F_OUT].join(";"), t)}${anim("opacity", "0;0;1;1;1;1;0", t)}</path>
-    <g fill="#fff" opacity="0">${anim("opacity", "0;0;0;1;1;0;0", t, "0;.2;.5;.57;.64;.68;1")}
-      <path d="M186 52 C 208 36, 240 28, 264 32 C 244 38, 222 46, 206 60 Z M298 50 C 312 62, 318 78, 313 92 C 308 80, 304 66, 298 50 Z" fill="#c4e8fb"/>
-      <circle class="ow-foam" cx="312" cy="102" r="9"/><circle class="ow-foam" style="animation-delay:-.6s" cx="298" cy="107" r="6.5"/><circle class="ow-foam" style="animation-delay:-1.1s" cx="326" cy="86" r="6"/>
-      <circle class="ow-spray" cx="336" cy="40" r="3.4"/><circle class="ow-spray" style="animation-delay:-.8s" cx="300" cy="14" r="3"/><circle class="ow-spray" style="animation-delay:-1.5s" cx="346" cy="72" r="2.6"/><circle class="ow-spray" style="animation-delay:-1.1s" cx="250" cy="8" r="2.4"/>
-    </g>
-    <g fill="#fff" opacity="0">${anim("opacity", "0;0;0;0;0;1;0", t, "0;.2;.42;.57;.66;.78;1")}
-      <circle class="ow-foam" cx="262" cy="104" r="15"/><circle class="ow-foam" style="animation-delay:-.5s" cx="296" cy="108" r="17"/><circle class="ow-foam" style="animation-delay:-.9s" cx="330" cy="120" r="14"/><circle class="ow-foam" style="animation-delay:-1.3s" cx="358" cy="134" r="10"/><circle class="ow-foam" style="animation-delay:-.2s" cx="232" cy="110" r="11"/>
-      <circle class="ow-spray" cx="300" cy="84" r="3.2"/><circle class="ow-spray" style="animation-delay:-.9s" cx="340" cy="98" r="2.8"/><circle class="ow-spray" style="animation-delay:-1.6s" cx="268" cy="80" r="2.4"/>
-    </g>
-  </g></g>`;
-  const tile3 = (inner) => [0, 1200, 2400].map(x => `<g transform="translate(${x} 0)">${inner}</g>`).join("");
-  const SW1 = "M0 34 C 80 54, 150 50, 230 30 S 380 6, 470 28 S 610 56, 700 36 S 840 10, 930 30 S 1100 14, 1200 34";
-  const SW2 = "M0 30 C 60 10, 110 8, 170 26 S 290 52, 360 30 S 470 4, 560 24 S 700 50, 780 32 S 900 6, 980 22 S 1120 50, 1200 30";
-  const base = (y) => `M0 ${y} q150 -7 300 0 t300 0 t300 0 t300 0 V 500 H 0 Z`;
-  // Front swells: no outlines. The white crest is a flat shape that shows as a thin, tapering sliver
-  // because the coloured body sits on top of it, nudged down and sideways (like a brush stroke).
-  const tile4 = (inner) => [-1200, 0, 1200, 2400].map(x => `<g transform="translate(${x} 0)">${inner}</g>`).join("");
-  const swell = (path, y, sy, fill, cls, tone) => {
-    const lay = (dx, dy, attr) => tile4(`<path ${attr} d="${path} V 600 H 0 Z" transform="translate(${dx} ${dy})"/>`);
-    return `<g class="ow-wash" style="animation-delay:-${y % 5}s"><g transform="translate(0 ${y}) scale(1 ${sy})">${lay(0, 0, 'fill="#fff"')}${lay(8, 2.2 / sy, `fill="${tone}"`)}${lay(26, 7 / sy, cls ? `class="${cls}"` : `fill="${fill}"`)}</g></g>`;
-  };
-  const FAR  = { body: "#3f9be0", face: "#74d3ea", tube: "#2a6fc4", lite: "#c1eef8" };
-  const MAIN = { body: "#1668c7", face: "#21b6cc", tube: "#0c3f8f", lite: "#86e2ee" };
-  const far  = `<path d="${base(116)}" fill="${FAR.body}"/>`
-    + wave(-20, 116, .5, FAR, { dur: 11, at: 2 }, 300) + wave(240, 116, .42, FAR, { dur: 9.5, at: 6 }, 280)
-    + wave(520, 116, .54, FAR, { dur: 12, at: 9 }, 320) + wave(790, 116, .44, FAR, { dur: 10, at: 4 }, 280) + wave(1010, 116, .5, FAR, { dur: 11.5, at: 0 }, 300);
-  const main = `<path d="${base(150)}" fill="${MAIN.body}"/>`
-    + wave(-80, 150, 1, MAIN, { dur: 10, at: 0 }, 260) + wave(300, 150, .78, MAIN, { dur: 8.5, at: 5 }, 300)
-    + wave(610, 150, .94, MAIN, { dur: 11, at: 7.5 }, 270) + wave(920, 150, .7, MAIN, { dur: 9, at: 2.5 }, 300);
-  return `<div class="oceanw" aria-hidden="true"><svg viewBox="0 0 2400 200" preserveAspectRatio="xMinYMax meet">
-  <g>${tile3(far)}</g>
-  <g>${tile3(main)}</g>
-  <g class="ow-l ow-l--3">${swell(SW1, 136, 1, "#2fb4de", "", "#9fe3f4")}</g>
-  <g class="ow-l ow-l--4">${swell(SW2, 168, .62, "", "ow-front", "#1668c7")}</g>
-  </svg></div>`;
-}
-
 function buildFooter() {
   const cats = Object.entries(CATALOG);
   const pops = POPULAR.map(findProduct).filter(Boolean);
   const f = document.createElement("footer");
   f.className = "foot"; f.id = "footer";
   f.innerHTML = `
-  ${oceanWave()}
   <div class="wrap">
     <div class="foot__grid">
       <div class="foot__brand">
@@ -234,12 +166,6 @@ function buildFooter() {
     </div>
   </div>`;
   document.body.appendChild(f);
-  const ow = f.querySelector(".oceanw"), owSvg = ow && ow.querySelector("svg");
-  if (owSvg && matchMedia("(prefers-reduced-motion: reduce)").matches) { owSvg.setCurrentTime(4); owSvg.pauseAnimations(); }
-  else if (owSvg && "IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => {
-    ow.classList.toggle("is-off", !e.isIntersecting);
-    e.isIntersecting ? owSvg.unpauseAnimations() : owSvg.pauseAnimations();
-  }), { rootMargin: "120px" }).observe(ow);
 
   const wa = document.createElement("a");
   wa.className = "wa"; wa.href = SITE.whatsapp; wa.target = "_blank"; wa.rel = "noopener";
