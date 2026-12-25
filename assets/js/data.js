@@ -628,10 +628,15 @@ const CATALOG = {
           },
           {
             id: "cumin-seeds",
+            photo: IMG + "spices/cumin-seeds-singapore.jpg",
             name: "Cumin Seeds",
             short: "Singapore and Europe quality cumin from Unjha, machine-cleaned and sortexed to 99%+ purity.",
             origin: "Gujarat / Rajasthan, India", crop: "February – March", texture: "seeds",
-            varieties: ["Cumin – Singapore 99%", "Cumin – Europe 99.5%", "Cumin Powder"],
+            varieties: [
+              { name: "Cumin – Singapore 99%", photo: IMG + "spices/cumin-seeds-singapore.jpg" },
+              { name: "Cumin – Europe 99.5%", photo: IMG + "spices/cumin-seeds-europe.jpg" },
+              "Cumin Powder"
+            ],
             specs: [
               ["Purity", "99% / 99.5% Sortex"], ["Moisture", "9% max."],
               ["Total Ash", "9.5% max."], ["Volatile Oil", "2.5% min."],
@@ -1248,6 +1253,13 @@ const CATALOG = {
     ]
   }
 };
+
+/* display order of the categories everywhere (nav, footer, products page, home strip) */
+const CAT_ORDER = ["rice", "spices", "coffee", "tea", "cereals", "pulses", "dryfruits", "oilseeds", "dehydrated", "animalfeed"];
+[...CAT_ORDER, ...Object.keys(CATALOG).filter(k => !CAT_ORDER.includes(k))].forEach(k => {
+  const v = CATALOG[k]; if (!v) return;
+  delete CATALOG[k]; CATALOG[k] = v;   // re-insert so object key order follows CAT_ORDER
+});
 
 /* ---------- helpers ---------- */
 function allProducts() {

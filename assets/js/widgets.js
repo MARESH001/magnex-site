@@ -5,8 +5,8 @@
 /* ---------- SEAMLESS LOOP GALLERY ----------
    buildScrollRing(section, containerEl, items)
    GSAP-demo style: cards sweep through centre with scale/
-   opacity stagger. Scroll scrubs one full loop (section pins),
-   dragging wraps infinitely, releases snap, buttons step. */
+   opacity stagger. Dragging wraps infinitely, releases snap,
+   buttons and dots step. Page scroll is not involved. */
 function buildScrollRing(section, ringEl, items) {
   if (!items.length) return;
   const n = items.length;
@@ -34,12 +34,12 @@ function buildScrollRing(section, ringEl, items) {
     <button class="lgal__btn" data-d="-1" aria-label="Previous">←</button>
     <div class="dots">${items.map((_, i) => `<span class="dot${i === 0 ? " is-on" : ""}"></span>`).join("")}</div>
     <button class="lgal__btn" data-d="1" aria-label="Next">→</button>
-    <span class="ringnav__hint">Scroll · drag · click</span>`;
+    <span class="ringnav__hint">Drag · click</span>`;
   ringEl.after(nav);
   const dots = nav.querySelectorAll(".dot");
 
-  // scroll room: the section pins while the loop plays once
-  section.style.height = `calc(100vh + ${n * 38}vh)`;
+  // the gallery moves only sideways; it never drives or follows page scroll
+  section.classList.add("ringscroll--free");
 
   const cards = [...ringEl.querySelectorAll(".lgal__card")];
   const WIN = Math.min(7, Math.max(4, n));       // cards visible across the fan
@@ -73,29 +73,20 @@ function buildScrollRing(section, ringEl, items) {
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
 
-  function scrollProgress() {
-    const rect = section.getBoundingClientRect();
-    const total = section.offsetHeight - innerHeight;
-    if (total <= 0) return 0;
-    return Math.min(1, Math.max(0, -rect.top / total));
-  }
-  function onScroll() {
-    if (dragging) return;
-    target = scrollProgress() * n;          // one full loop over the pinned distance
-    kick();
-  }
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-
-  // set page scroll so the loop lands on card index (any winding)
+  // bring card index to the centre (any winding)
   function scrollToIndex(idx) {
-    const m = ((Math.round(idx) % n) + n) % n;
-    cur = m + wrapRel(cur - m);             // rewind along the shortest path
-    const total = section.offsetHeight - innerHeight;
-    const top = section.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: top + (m / n) * total, behavior: "smooth" });
-    target = m; kick();
+    target = Math.round(idx); kick();
   }
+
+  // sideways trackpad / shift-wheel swipes spin the gallery; vertical scroll is left to the page
+  let wheelT = null;
+  ringEl.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    target += e.deltaX / 170; kick();
+    clearTimeout(wheelT);
+    wheelT = setTimeout(() => scrollToIndex(target), 140);
+  }, { passive: false });
 
   nav.querySelectorAll(".lgal__btn").forEach(b =>
     b.addEventListener("click", () => scrollToIndex(Math.round(target) + (+b.dataset.d))));
@@ -153,8 +144,10 @@ function buildMagnifier(frame, type, seed, zoom = 2.6, photo = null) {
 
   view.width = Math.round(r.width * dpr); view.height = Math.round(r.height * dpr);
   const SRC = document.createElement("canvas");
-  SRC.width = Math.min(3200, Math.round(r.width * dpr * zoom));
-  SRC.height = Math.min(2400, Math.round(r.height * dpr * zoom));
+  // uniform scale so the lens zooms equally on both axes whatever the frame's shape
+  const srcK = Math.min(zoom, 3200 / (r.width * dpr), 3200 / (r.height * dpr));
+  SRC.width = Math.round(r.width * dpr * srcK);
+  SRC.height = Math.round(r.height * dpr * srcK);
 
   const cover = (cvs, img) => {
     const c = cvs.getContext("2d");

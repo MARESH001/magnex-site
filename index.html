@@ -8,8 +8,8 @@
 <meta name="description" content="Rice, tea, spices, coffee, oil seeds, pulses, dry fruits and more — sourced from India's finest producing regions. Bulk, private label, and custom packaging for importers across 40+ countries.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=30">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=40">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23072a3d'/><g transform='translate(10 22) scale(.8)'><path d='M99.9 55.2 L82.6 38.9 L82.1 47.9 L74.6 47.8 L74.5 0.0 L50.4 25.0 L49.8 3.0 L0.0 55.2 L21.6 55.3 L34.3 42.3 L34.5 55.3 L49.9 55.3 L50.1 48.1 L58.7 39.0 L59.5 55.4 Z' fill='%232ea7db'/></g></svg>">
 </head>
 <body>
@@ -18,9 +18,11 @@
 <section class="vhero">
   <div class="vhero__card">
     <video class="vhero__video" autoplay muted loop playsinline>
-      <source src="assets/video/hero.mp4?v=2" type="video/mp4">
+      <source src="assets/video/about-journey.mp4?v=1" type="video/mp4">
     </video>
     <div class="vhero__shade"></div>
+    <!-- intro: the brand name breathes in and out, then rolls away to the headline -->
+    <div class="vhero__intro" aria-hidden="true"><span>MAGNEX</span></div>
     <div class="vhero__content">
       <p class="vhero__badge">ISO Certified · FSSAI Compliant · APEDA Registered</p>
       <h1 class="vhero__line"><em>Cultivating</em> a Richer Harvest Through <em>Trusted</em></h1>
@@ -97,12 +99,6 @@
         <p class="why__d">Phytosanitary, fumigation, COO, lab reports and inspection certificates managed in-house, with CIF/FOB shipment worldwide.</p>
       </div>
     </div>
-    <div class="stats rv">
-      <div class="stat"><div class="stat__v" data-count="40">0</div><div class="stat__l">Countries Served</div></div>
-      <div class="stat"><div class="stat__v" data-count="120">0</div><div class="stat__l">Products & Grades</div></div>
-      <div class="stat"><div class="stat__v" data-count="2400">0</div><div class="stat__l">Containers / Year</div></div>
-      <div class="stat"><div class="stat__v" data-count="17">0</div><div class="stat__l">Years of Trade</div></div>
-    </div>
   </div>
 </section>
 
@@ -112,7 +108,7 @@
     <p class="eyebrow rv">Reach</p>
     <h2 class="h-section rv">Supplying Indian Agro Products<br>Across Every Major Market</h2>
     <p class="lede rv" style="margin-top:20px">Our export network spans the Americas, Europe, Africa, Asia and Oceania, supporting long-term partnerships with importers, distributors and food brands worldwide.</p>
-    <figure class="wmap rv" id="wmap" aria-label="World map highlighting the countries Magnex exports to">
+    <figure class="wmap rv" id="wmap" aria-label="World map highlighting India and the countries Magnex exports to">
       <div class="wmap__svg" id="wmapSvg"></div>
       <figcaption class="wmap__legend"><span class="wmap__key"></span> Active export destinations · 43 countries <span class="wmap__tip" id="wmapTip"></span></figcaption>
     </figure>
@@ -161,9 +157,9 @@
   </div>
 </section>
 
-<script src="assets/js/data.js?v=17"></script>
+<script src="assets/js/data.js?v=19"></script>
 <script src="assets/js/textures.js?v=8"></script>
-<script src="assets/js/widgets.js?v=9"></script>
+<script src="assets/js/widgets.js?v=11"></script>
 <script>
 const EXPORT_CODES = ['ae', 'al', 'ar', 'au', 'be', 'bj', 'ca', 'cl', 'de', 'dz', 'eg', 'fr', 'gb', 'ge', 'il', 'iq', 'ir', 'it', 'jo', 'kr', 'kw', 'lb', 'ly', 'ma', 'mr', 'ng', 'nl', 'no', 'om', 'pk', 'ro', 'ru', 'sa', 'se', 'si', 'sy', 'tg', 'tn', 'tr', 'tw', 'ua', 'us', 'ye'];
 const COUNTRY_NAMES = {'ar':'Argentina', 'ca':'Canada', 'cl':'Chile', 'us':'United States of America', 'dz':'Algeria', 'bj':'Benin', 'eg':'Egypt', 'ly':'Libya', 'mr':'Mauritania', 'ma':'Morocco', 'ng':'Nigeria', 'tg':'Togo', 'tn':'Tunisia', 'ge':'Georgia', 'ir':'Iran', 'iq':'Iraq', 'il':'Israel', 'jo':'Jordan', 'kw':'Kuwait', 'lb':'Lebanon', 'om':'Oman', 'pk':'Pakistan', 'sa':'Saudi Arabia', 'kr':'South Korea', 'sy':'Syria', 'tw':'Taiwan', 'tr':'Turkey', 'ae':'United Arab Emirates', 'ye':'Yemen', 'al':'Albania', 'be':'Belgium', 'fr':'France', 'de':'Germany', 'it':'Italy', 'nl':'Netherlands', 'no':'Norway', 'ro':'Romania', 'ru':'Russia', 'si':'Slovenia', 'se':'Sweden', 'ua':'Ukraine', 'gb':'United Kingdom', 'au':'Australia'};
@@ -182,6 +178,13 @@ function initPresenceMap() {
       p.addEventListener("pointerenter", () => { tip.textContent = COUNTRY_NAMES[c]; });
       p.addEventListener("pointerleave", () => { tip.textContent = ""; });
     });
+    // India: home base, also supplied domestically
+    const home = el.querySelector("#in");
+    if (home) {
+      home.classList.add("is-on", "is-home");
+      home.addEventListener("pointerenter", () => { tip.textContent = "India"; });
+      home.addEventListener("pointerleave", () => { tip.textContent = ""; });
+    }
     addShippingLanes(el);
   }).catch(() => { document.getElementById("wmapSvg").innerHTML = '<img src="assets/img/world-map.svg" alt="World map">'; });
 }
@@ -211,17 +214,13 @@ function pageInit() {
   const half = words.map(w => `<span>${w}</span>`).join("");
   document.getElementById("stripTrack").innerHTML = half + half;
 
-  /* trade feed — auto-flowing picture strip */
+  /* trade feed — auto-flowing picture strip (pictures only, no captions) */
   const cats = Object.entries(CATALOG);
   const totalProducts = cats.reduce((a, [, c]) => a + c.groups.reduce((x, g) => x + g.products.length, 0), 0);
   document.getElementById("tfCount").textContent = `${totalProducts}+ products · ${cats.length} categories`;
   const cardHTML = (cid, c, dup) => `
-    <a class="tfcard" href="category.html?cat=${cid}" ${dup ? 'tabindex="-1" aria-hidden="true"' : ""}>
+    <a class="tfcard" href="category.html?cat=${cid}" aria-label="${c.name}" ${dup ? 'tabindex="-1" aria-hidden="true"' : ""}>
       <div class="tfcard__media">${c.photo ? `<img src="${c.photo}" alt="${c.name}" loading="lazy">` : `<canvas data-tex="${c.texture}" data-seed="tf-${cid}"></canvas>`}</div>
-      <div class="tfcard__body">
-        <span class="tfcard__name">${c.name}</span>
-        <span class="tfcard__tag">${c.tagline}</span>
-      </div>
     </a>`;
   const one = cats.map(([cid, c]) => cardHTML(cid, c, false)).join("");
   const two = cats.map(([cid, c]) => cardHTML(cid, c, true)).join("");
@@ -237,20 +236,8 @@ function pageInit() {
     ["What certifications do your products meet?", "Our supply chain operates under ISO and FSSAI certified facilities and APEDA registration. Phytosanitary certificates, fumigation certificates, certificates of origin, and third-party lab reports accompany every shipment."]
   ]);
 
-  /* stat counters */
-  const cio = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    cio.unobserve(e.target);
-    const end = +e.target.dataset.count, t0 = performance.now();
-    (function tick(t) {
-      const p = Math.min(1, (t - t0) / 1600);
-      e.target.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString() + (p === 1 ? "+" : "");
-      if (p < 1) requestAnimationFrame(tick);
-    })(t0);
-  }), { threshold: .6 });
-  document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
 }
 </script>
-<script src="assets/js/main.js?v=18"></script>
+<script src="assets/js/main.js?v=19"></script>
 </body>
 </html>
