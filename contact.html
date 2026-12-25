@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=74">
+<link rel="stylesheet" href="assets/css/style.css?v=76">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23072a3d'/><g transform='translate(10 22) scale(.8)'><path d='M99.9 55.2 L82.6 38.9 L82.1 47.9 L74.6 47.8 L74.5 0.0 L50.4 25.0 L49.8 3.0 L0.0 55.2 L21.6 55.3 L34.3 42.3 L34.5 55.3 L49.9 55.3 L50.1 48.1 L58.7 39.0 L59.5 55.4 Z' fill='%232ea7db'/></g></svg>">
 </head>
 <body>
@@ -45,10 +45,20 @@
             <span class="field__l">Work Email <i>*</i></span>
             <input type="email" name="email" autocomplete="email" required>
           </label>
-          <label class="field">
-            <span class="field__l">Phone Number <i>*</i></span>
-            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" pattern="[0-9+() \-]{6,20}" placeholder="+971 50 123 4567" required>
-          </label>
+          <div class="field">
+            <label class="field__l" for="cPhoneIn">Phone Number <i>*</i></label>
+            <div class="dial" id="dial">
+              <button type="button" class="dial__btn" id="dialBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Country calling code">
+                <img id="dialFlag" alt="" width="24" height="16"><b id="dialCode"></b><i class="chev"></i>
+              </button>
+              <input type="tel" id="cPhoneIn" name="phone" inputmode="tel" autocomplete="tel-national" pattern="[0-9() \-]{5,18}" placeholder="Number" required>
+              <div class="dial__pop" id="dialPop" hidden>
+                <input type="search" class="dial__q" id="dialQ" placeholder="Search country or code" aria-label="Search country or code" autocomplete="off">
+                <ul class="dial__list" id="dialList" role="listbox"></ul>
+              </div>
+            </div>
+            <input type="hidden" name="dial" id="dialVal">
+          </div>
           <label class="field">
             <span class="field__l">Company <i>*</i></span>
             <input type="text" name="company" autocomplete="organization" required>
@@ -110,6 +120,47 @@ function pageInit() {
     setTimeout(() => document.getElementById("contact").scrollIntoView({ behavior: "smooth" }), 400);
   }
 
+  /* country calling-code picker: flag + code, searchable */
+  const DIAL = "AF:Afghanistan:93|AL:Albania:355|DZ:Algeria:213|AD:Andorra:376|AO:Angola:244|AR:Argentina:54|AM:Armenia:374|AU:Australia:61|AT:Austria:43|AZ:Azerbaijan:994|BS:Bahamas:1|BH:Bahrain:973|BD:Bangladesh:880|BB:Barbados:1|BY:Belarus:375|BE:Belgium:32|BZ:Belize:501|BJ:Benin:229|BT:Bhutan:975|BO:Bolivia:591|BA:Bosnia and Herzegovina:387|BW:Botswana:267|BR:Brazil:55|BN:Brunei:673|BG:Bulgaria:359|BF:Burkina Faso:226|BI:Burundi:257|KH:Cambodia:855|CM:Cameroon:237|CA:Canada:1|CV:Cape Verde:238|CF:Central African Republic:236|TD:Chad:235|CL:Chile:56|CN:China:86|CO:Colombia:57|KM:Comoros:269|CG:Congo:242|CD:DR Congo:243|CR:Costa Rica:506|CI:Côte d'Ivoire:225|HR:Croatia:385|CU:Cuba:53|CY:Cyprus:357|CZ:Czechia:420|DK:Denmark:45|DJ:Djibouti:253|DO:Dominican Republic:1|EC:Ecuador:593|EG:Egypt:20|SV:El Salvador:503|GQ:Equatorial Guinea:240|ER:Eritrea:291|EE:Estonia:372|SZ:Eswatini:268|ET:Ethiopia:251|FJ:Fiji:679|FI:Finland:358|FR:France:33|GA:Gabon:241|GM:Gambia:220|GE:Georgia:995|DE:Germany:49|GH:Ghana:233|GR:Greece:30|GT:Guatemala:502|GN:Guinea:224|GW:Guinea-Bissau:245|GY:Guyana:592|HT:Haiti:509|HN:Honduras:504|HK:Hong Kong:852|HU:Hungary:36|IS:Iceland:354|IN:India:91|ID:Indonesia:62|IR:Iran:98|IQ:Iraq:964|IE:Ireland:353|IL:Israel:972|IT:Italy:39|JM:Jamaica:1|JP:Japan:81|JO:Jordan:962|KZ:Kazakhstan:7|KE:Kenya:254|KW:Kuwait:965|KG:Kyrgyzstan:996|LA:Laos:856|LV:Latvia:371|LB:Lebanon:961|LS:Lesotho:266|LR:Liberia:231|LY:Libya:218|LI:Liechtenstein:423|LT:Lithuania:370|LU:Luxembourg:352|MO:Macau:853|MG:Madagascar:261|MW:Malawi:265|MY:Malaysia:60|MV:Maldives:960|ML:Mali:223|MT:Malta:356|MR:Mauritania:222|MU:Mauritius:230|MX:Mexico:52|MD:Moldova:373|MC:Monaco:377|MN:Mongolia:976|ME:Montenegro:382|MA:Morocco:212|MZ:Mozambique:258|MM:Myanmar:95|NA:Namibia:264|NP:Nepal:977|NL:Netherlands:31|NZ:New Zealand:64|NI:Nicaragua:505|NE:Niger:227|NG:Nigeria:234|KP:North Korea:850|MK:North Macedonia:389|NO:Norway:47|OM:Oman:968|PK:Pakistan:92|PS:Palestine:970|PA:Panama:507|PG:Papua New Guinea:675|PY:Paraguay:595|PE:Peru:51|PH:Philippines:63|PL:Poland:48|PT:Portugal:351|QA:Qatar:974|RO:Romania:40|RU:Russia:7|RW:Rwanda:250|SA:Saudi Arabia:966|SN:Senegal:221|RS:Serbia:381|SC:Seychelles:248|SL:Sierra Leone:232|SG:Singapore:65|SK:Slovakia:421|SI:Slovenia:386|SO:Somalia:252|ZA:South Africa:27|KR:South Korea:82|SS:South Sudan:211|ES:Spain:34|LK:Sri Lanka:94|SD:Sudan:249|SR:Suriname:597|SE:Sweden:46|CH:Switzerland:41|SY:Syria:963|TW:Taiwan:886|TJ:Tajikistan:992|TZ:Tanzania:255|TH:Thailand:66|TL:Timor-Leste:670|TG:Togo:228|TT:Trinidad and Tobago:1|TN:Tunisia:216|TR:Türkiye:90|TM:Turkmenistan:993|UG:Uganda:256|UA:Ukraine:380|AE:United Arab Emirates:971|GB:United Kingdom:44|US:United States:1|UY:Uruguay:598|UZ:Uzbekistan:998|VE:Venezuela:58|VN:Vietnam:84|YE:Yemen:967|ZM:Zambia:260|ZW:Zimbabwe:263".split("|").map(r => { const [cc, name, code] = r.split(":"); return { cc: cc.toLowerCase(), name, code: "+" + code }; });
+  const flagUrl = (cc, w) => `https://flagcdn.com/w${w}/${cc}.png`;
+  const dBtn = document.getElementById("dialBtn"), dPop = document.getElementById("dialPop"), dQ = document.getElementById("dialQ"),
+        dList = document.getElementById("dialList"), dVal = document.getElementById("dialVal");
+  const setDial = c => {
+    const f = document.getElementById("dialFlag"); f.src = flagUrl(c.cc, 40); f.srcset = flagUrl(c.cc, 80) + " 2x";
+    document.getElementById("dialCode").textContent = c.code; dVal.value = c.code;
+    dBtn.setAttribute("aria-label", `Country calling code: ${c.name} ${c.code}`);
+  };
+  const drawDial = q => {
+    q = (q || "").trim().toLowerCase();
+    const rows = DIAL.filter(c => !q || c.name.toLowerCase().includes(q) || c.code.includes(q) || c.cc === q);
+    dList.innerHTML = rows.length ? rows.map(c => `<li role="option" tabindex="-1" data-cc="${c.cc}"><img src="${flagUrl(c.cc, 40)}" alt="" width="24" height="16" loading="lazy"><span>${c.name}</span><b>${c.code}</b></li>`).join("") : '<li class="dial__none">No match</li>';
+  };
+  const openDial = on => {
+    dPop.hidden = !on; dBtn.setAttribute("aria-expanded", on);
+    if (on) { dQ.value = ""; drawDial(""); dQ.focus(); }
+  };
+  const pickDial = li => { const c = DIAL.find(x => x.cc === li.dataset.cc); if (c) { setDial(c); openDial(false); form.phone.focus(); } };
+  dBtn.addEventListener("click", () => openDial(dPop.hidden));
+  dQ.addEventListener("input", () => drawDial(dQ.value));
+  dQ.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); const li = dList.querySelector("li[data-cc]"); if (li) pickDial(li); }
+    if (e.key === "ArrowDown") { e.preventDefault(); const li = dList.querySelector("li[data-cc]"); if (li) li.focus(); }
+  });
+  dList.addEventListener("click", e => { const li = e.target.closest("li[data-cc]"); if (li) pickDial(li); });
+  dList.addEventListener("keydown", e => {
+    const li = e.target.closest("li[data-cc]"); if (!li) return;
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pickDial(li); }
+    if (e.key === "ArrowDown" && li.nextElementSibling) { e.preventDefault(); li.nextElementSibling.focus(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); (li.previousElementSibling || dQ).focus(); }
+  });
+  document.addEventListener("click", e => { if (!dPop.hidden && !e.target.closest("#dial")) openDial(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !dPop.hidden) { openDial(false); dBtn.focus(); } });
+  // start on the visitor's own country when the browser tells us, otherwise India
+  const region = ((navigator.language || "").split("-")[1] || "").toLowerCase();
+  setDial(DIAL.find(c => c.cc === region) || DIAL.find(c => c.cc === "in"));
+  // the form's values, with the calling code joined onto the phone number
+  const formData = () => { const d = Object.fromEntries(new FormData(form).entries()); d.phone = `${d.dial} ${d.phone}`.trim(); return d; };
+
   const say = (html, kind) => { msg.innerHTML = html; msg.className = "cform__msg is-" + kind; };
   // same enquiry as a WhatsApp message, for the visitor to send with one tap
   const waLink = d => SITE.whatsapp + "?text=" + encodeURIComponent(
@@ -125,7 +176,7 @@ ${d.enquiry}`);
       form.classList.add("was-validated"); const bad = form.querySelector(":invalid"); if (bad) bad.focus();
       say("Please complete the highlighted fields.", "error"); return;
     }
-    window.open(waLink(Object.fromEntries(new FormData(form).entries())), "_blank", "noopener");
+    window.open(waLink(formData()), "_blank", "noopener");
   });
 
   form.addEventListener("submit", async e => {
@@ -138,7 +189,7 @@ ${d.enquiry}`);
       return;
     }
     if (form._honey.value) return;   // bot
-    const d = Object.fromEntries(new FormData(form).entries());
+    const d = formData();
     const payload = {
       _subject: `Quote request — ${d.company} (${d.name})`,
       _cc: SITE.formEmail && SITE.formEmail !== SITE.email ? SITE.email : undefined,   // copy to the public inbox too
