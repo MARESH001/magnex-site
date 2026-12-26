@@ -17,6 +17,7 @@ const SITE = {
   phone: "+91 95350 27123",
   email: "info@magnextrade.com",
   formEmail: "magnextrade@gmail.com",   // activated FormSubmit relay inbox; change only after re-activating
+  formEndpoint: "https://script.google.com/macros/s/AKfycbxfH3VGkFtYik9xIveRzNJuQVvhDnp-2lmAdORNLC7fIwHk460Fn_7-Uh1knSNYMErDyg/exec",   // Google Apps Script web-app URL (ends in /exec); empty = use the FormSubmit relay
   address: "Magnex International Trade LLP,<br>Bengaluru - 560091, India",
   whatsapp: "https://wa.me/919535027123",
   whatsappText: "Hello Magnex International Trade, I would like a quote for: ",

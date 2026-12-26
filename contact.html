@@ -94,7 +94,7 @@
   </div>
 </section>
 
-<script src="assets/js/data.js?v=19"></script>
+<script src="assets/js/data.js?v=21"></script>
 <script src="assets/js/textures.js?v=8"></script>
 <script src="assets/js/widgets.js?v=11"></script>
 <script>
@@ -205,13 +205,21 @@ ${d.enquiry}`);
     };
     submitBtn.disabled = true; submitBtn.textContent = "Sending…";
     try {
-      const r = await fetch(ENDPOINT, {
-        method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      });
+      // with a Google Apps Script endpoint configured (SITE.formEndpoint) the enquiry is logged to a Sheet and emailed from there;
+      // text/plain keeps it a "simple" request, which Apps Script web apps need
+      const r = SITE.formEndpoint
+        ? await fetch(SITE.formEndpoint, {
+            method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ name: d.name, email: d.email, phone: d.phone, company: d.company, designation: d.designation, enquiry: d.enquiry, source: location.href })
+          })
+        : await fetch(ENDPOINT, {
+            method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload)
+          });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.statusText);
+      if (!r.ok || String(j.success) === "false" || j.ok === false) throw new Error(j.message || r.statusText);
       form.reset(); form.classList.remove("was-validated");
+      dVal.value = document.getElementById("dialCode").textContent;   // reset() clears the hidden calling code
       say(`Thank you — your enquiry has been sent. Our export desk will reply within one business day.<br>
         <a class="cform__wa" href="${waLink(d)}" target="_blank" rel="noopener">Also send it on WhatsApp for a faster reply →</a>`, "ok");
       submitBtn.textContent = "Sent";
